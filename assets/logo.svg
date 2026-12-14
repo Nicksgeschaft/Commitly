@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="0.55" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="30" rx="16" fill="url(#shine)"/>
+  <!-- C als Commit-Graph -->
+  <path d="M43.4 21.6 A14.5 14.5 0 1 0 43.4 42.4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M19.5 32 H31" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+  <circle cx="43.4" cy="21.6" r="5" fill="#fff"/>
+  <circle cx="43.4" cy="42.4" r="5" fill="#fff"/>
+  <circle cx="19.5" cy="32" r="5.5" fill="#6366f1" stroke="#fff" stroke-width="3.5"/>
+  <circle cx="33" cy="32" r="3.6" fill="#fff"/>
+  <!-- Claude-Funke -->
+  <path d="M52 8 Q52.9 12.1 57 13 Q52.9 13.9 52 18 Q51.1 13.9 47 13 Q51.1 12.1 52 8Z" fill="#fff"/>
+</svg>

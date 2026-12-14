@@ -1,0 +1,31 @@
+{
+  "name": "commitly",
+  "productName": "Commitly",
+  "version": "0.2.4",
+  "description": "Schlanker Git-Client mit Claude-Anbindung",
+  "author": "Commitly",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.commitly.app",
+    "productName": "Commitly",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "renderer/**", "assets/**", "package.json"],
+    "win": { "target": "nsis", "icon": "assets/icon.png", "signAndEditExecutable": true },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Commitly",
+      "runAfterFinish": true
+    }
+  }
+}

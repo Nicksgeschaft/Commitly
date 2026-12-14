@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>Commitly</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand">
+    <img src="../assets/logo.svg" alt="" class="logo">
+    <span class="wordmark">Commitly</span>
+  </div>
+  <div class="tb-group">
+    <button class="tb-btn" id="repoBtn" title="Choose repository">
+      <span class="tb-icon"><svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg></span>
+      <span class="tb-text"><span class="tb-label">Repository</span><span class="tb-value" id="repoName">None open</span></span>
+      <span class="chev">▾</span>
+    </button>
+    <button class="tb-btn" id="branchBtn" title="Switch branch">
+      <span class="tb-icon"><svg viewBox="0 0 16 16"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.12V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.13a2.25 2.25 0 1 1-1.5 0V5.37a2.25 2.25 0 1 1 1.5 0v1.84A2.5 2.5 0 0 1 6 7h4a1 1 0 0 0 1-1v-.63a2.25 2.25 0 0 1-1.5-2.12ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM3.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg></span>
+      <span class="tb-text"><span class="tb-label">Branch</span><span class="tb-value" id="branchName">–</span></span>
+      <span class="chev">▾</span>
+    </button>
+    <button class="tb-btn" id="syncBtn" title="Fetch / Pull / Push">
+      <span class="tb-icon sync-icon" id="syncIcon"></span><span class="sync-badge hidden" id="syncBadge"></span>
+      <span class="tb-text"><span class="tb-label" id="syncLabel">Fetch origin</span><span class="tb-value" id="syncValue">origin</span></span>
+    </button>
+  </div>
+  <button class="update-pill hidden" id="updateBtn" title="A new version of Commitly is available"><span class="up-ic">⬆</span><span id="updateText">Update</span></button>
+  <button class="tb-btn small" id="panelsBtn" title="Show / hide panels">
+    <span class="tb-icon"><svg viewBox="0 0 16 16"><path d="M1.75 1h12.5c.97 0 1.75.78 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75C0 1.78.78 1 1.75 1ZM1.5 2.75v10.5c0 .14.11.25.25.25H5.5v-11H1.75a.25.25 0 0 0-.25.25ZM7 13.5h7.25a.25.25 0 0 0 .25-.25V8.5H7Zm7.5-6.5V2.75a.25.25 0 0 0-.25-.25H7V7Z"/></svg></span>
+    <span class="tb-text"><span class="tb-value">Panels</span></span>
+  </button>
+</header>
+
+<div class="dropdown hidden" id="repoMenu"></div>
+<div class="dropdown hidden" id="branchMenu"></div>
+<div class="dropdown hidden" id="panelsMenu"></div>
+
+<main class="workspace" id="workspace"></main>
+
+<!-- Alle Panels; applyLayout() verteilt sie auf Spalten -->
+<div id="paneStore" class="hidden">
+
+  <section class="pane" data-pane="unstaged">
+    <div class="pane-head" draggable="true">
+      <span class="grip">⠿</span><span class="pane-title">Unstaged</span><span class="count" id="unstagedCount">0</span>
+      <span class="head-fill"></span>
+      <button class="pill" id="stageAll">Stage all</button><button class="pane-close" title="Hide panel">×</button>
+    </div>
+    <div class="pane-tools"><input class="search" id="unstagedFilter" placeholder="Filter files…"></div>
+    <div class="pane-body tree" id="unstagedTree"></div>
+  </section>
+
+  <section class="pane" data-pane="staged">
+    <div class="pane-head" draggable="true">
+      <span class="grip">⠿</span><span class="pane-title">Staged</span><span class="count" id="stagedCount">0</span>
+      <span class="head-fill"></span>
+      <button class="pill" id="unstageAll">Unstage all</button><button class="pane-close" title="Hide panel">×</button>
+    </div>
+    <div class="pane-tools"><input class="search" id="stagedFilter" placeholder="Filter files…"></div>
+    <div class="pane-body tree" id="stagedTree"></div>
+  </section>
+
+  <section class="pane" data-pane="commit">
+    <div class="pane-head" draggable="true">
+      <span class="grip">⠿</span><span class="pane-title">Commit</span>
+      <span class="head-fill"></span><button class="pane-close" title="Hide panel">×</button>
+    </div>
+    <div class="pane-body commit-box">
+      <div class="summary-wrap">
+        <input id="summary" placeholder="Summary (required)" maxlength="200">
+        <span class="charcount" id="charCount"></span>
+      </div>
+      <textarea id="description" placeholder="Description"></textarea>
+      <div class="commit-row">
+        <button class="chip ai" id="suggestBtn" title="Let Claude write a commit message"><span class="spark">✦</span>Suggest</button>
+        <button class="chip ai" id="reviewBtn" title="Let Claude review your staged changes"><span class="spark">✦</span>Review</button>
+        <label class="amend" title="Amend last commit"><input type="checkbox" id="amend"> Amend</label>
+      </div>
+      <div class="ai-usage hidden" id="aiUsage"></div>
+      <button class="btn primary commit-btn" id="commitBtn" disabled><span class="cb-label">Commit to <b id="commitBranch">–</b></span><span class="kbd">Ctrl+Enter</span></button>
+    </div>
+  </section>
+
+  <section class="pane" data-pane="viewer">
+    <div class="pane-head" draggable="true">
+      <span class="grip">⠿</span><span class="pane-title">Viewer</span>
+      <span class="viewer-path" id="contentHead">No file selected</span>
+      <button class="pane-close" title="Hide panel">×</button>
+    </div>
+    <div class="pane-body" id="contentBody">
+      <div class="empty" id="welcome">
+        <img src="../assets/logo.svg" alt="" class="hero-logo">
+        <h1>Welcome to Commitly</h1>
+        <p>Open a Git repository to get started.</p>
+        <button class="btn primary" id="openRepoBig">Open repository</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" data-pane="branches">
+    <div class="pane-head" draggable="true">
+      <span class="grip">⠿</span><span class="pane-title">Branches</span><span class="count" id="branchCount">0</span>
+      <span class="head-fill"></span><button class="pane-close" title="Hide panel">×</button>
+    </div>
+    <div class="pane-tools">
+      <input class="search" id="branchFilter" placeholder="Filter by branch or author…">
+    </div>
+    <div class="pane-body" id="branchList"></div>
+  </section>
+
+  <section class="pane" data-pane="history">
+    <div class="pane-head" draggable="true">
+      <span class="grip">⠿</span><span class="pane-title">History</span><span class="count" id="historyCount"></span>
+      <span class="head-fill"></span><button class="pane-close" title="Hide panel">×</button>
+    </div>
+    <div class="pane-tools">
+      <div class="seg" id="histMode">
+        <button data-mode="message" class="on" title="Search commit messages and hashes">Message</button>
+        <button data-mode="author" title="Search by author">Author</button>
+        <button data-mode="path" title="Search files, folders and objects – who changed them?">Files</button>
+      </div>
+      <input class="search" id="histSearch" placeholder="Search commits…">
+    </div>
+    <div class="pane-body" id="historyList"></div>
+  </section>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="renderer.js"></script>
+</body>
+</html>
